@@ -1,8 +1,10 @@
 #**moysklad-client**
 
+Получение библиотеки для работы с API МойСклад
+
     var moysklad = require('moysklad-client')
 
-##moysklad.createClient([*login*, *password*])
+###moysklad.createClient([*login*, *password*])
 
 Создание экземпляра точки доступа к API МойСклад.
 
@@ -17,17 +19,17 @@ var client = moysklad.createClient();
 Для работы в контексте рабочей вкладки приложения МойСклад логин и пароль указывать не обязательно.
 
 
-##moysklad.tools
+###moysklad.tools
 Набор методов автоматизирующих ряд рутинных операций в процессе работы с сущностями МойСклад
 
 [TODO Link]
 
 
-##moysklad.logger
+###moysklad.logger
 Логгер по умолчанию. Реализация логгера отличается в зависимости от сборки.
 
-###moysklad.logger.(log|info|debug)
+####moysklad.logger.(log|info|debug)
 [TODO description]
 
-###moysklad.logger.time(*name*), .timeEnd(*name*)
+####moysklad.logger.time(*name*), .timeEnd(*name*)
 [TODO description]
