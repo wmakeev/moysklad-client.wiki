@@ -5,7 +5,7 @@
 
 ----------
 
-##moysklad.**createClient**([*login*, *password*])
+##moysklad.createClient([*login*, *password*])
 
 ```js
 var client = moysklad.createClient();
@@ -23,7 +23,7 @@ var client = moysklad.createClient();
 ----------
 
 
-##moysklad.**tools**
+##moysklad.tools
 Набор методов автоматизирующих ряд рутинных операций в процессе работы с сущностями МойСклад
 
 [TODO Link]
@@ -32,11 +32,11 @@ var client = moysklad.createClient();
 ----------
 
 
-##moysklad.**logger**
+##moysklad.logger
 Логгер по умолчанию. Реализация логгера отличается в зависимости от сборки.
 
-###moysklad.logger.(**log**|**info**|**debug**)
+###moysklad.logger.(log|info|debug)
 [TODO description]
 
-###moysklad.logger.**time**(*name*), .**timeEnd**(*name*)
+###moysklad.logger.time(*name*), .timeEnd(*name*)
 [TODO description]
