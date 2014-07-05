@@ -377,7 +377,7 @@ var options = {
 -------
 
 ###client.slot(options [, callback])
-Получение расшифровки остатков по указанному товару 
+Получение остатков на складе с детализацией по сериям и местам хранения (ячейкам)
 
 ```js
 var options = {
@@ -413,7 +413,42 @@ var slot = client.slot(options);
 ```
 результат
 ```
-// TODO
+[
+    {
+        "consignmentRef": {
+            "name": null, 
+            "code": null, 
+            "objectType": "Consignment", 
+            "uuid": null
+        }, 
+        "goodRef": {
+            "name": "Сумка женская TSD (601631 DENIM)", 
+            "code": "5311", 
+            "objectType": "Good", 
+            "uuid": "3edef692-9bd2-11e3-804e-002590a28eca"
+        }, 
+        "productCode": "39423 grey/blue #5311", 
+        "uomName": "шт", 
+        "quantity": 0.0, 
+        "category": "Товары в обороте/TSD",
+        "slotRef": {
+            "name": "M0443", 
+            "code": null, 
+            "objectType": "Slot", 
+            "uuid": "a2f3d4f4-984c-4be1-aed9-a13f06c744bc"
+        }, 
+        "warehouseRef": {
+            "name": "00 Основной склад", 
+            "code": "M", 
+            "objectType": "Warehouse", 
+            "uuid": "eed5fae7-c949-4258-8e27-69f306d7166c"
+        }, 
+        "consignmentName": null, 
+        "defaultConsignment": false, 
+        "goodUuid": "3edef692-9bd2-11e3-804e-002590a28eca"
+    },
+    ...
+]
 ```
 
 -------
