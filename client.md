@@ -48,7 +48,6 @@ client.load('invioceOut', invoiceUuid, function (err, invoice) {
 ####Return
 `Object` - [сущность][3] МойСклад
 
--------
 
 ###client.load(type, uuids [, callback])
 Получение коллекции сущностей по списку идентификаторов
@@ -72,7 +71,6 @@ var demands = client.load('demand', demandsUuids);
 ####Return
 `Array` - [коллекция объектов][4] МойСклад
 
-------
 
 ###client.load([type,] query [, callback])
 Возвращает коллекцию сущностей согласно указанному запросу
@@ -108,7 +106,6 @@ var demands = client.load('demand', demandsUuids);
 ####Return
 `Array` - [коллекция объектов][6] МойСклад
 
-------
 
 ###client.chain([type,] query [, callback]) `[TODO]`
 Возвращает коллекцию сущностей согласно указанному запросу, обернутую методом [lodash.chain()][7]
@@ -131,7 +128,6 @@ var ordersNames = client.chain('customerOrder', query)
 ####Return
 `Object` - объект обертка, см. [lodash.chain()][9]
 
--------
 
 ###client.first([type,] query [, callback])
 Возвращает первый объект из коллекции соответствующей запросу
@@ -149,7 +145,6 @@ var order = client.first('customerOrder', query);
 ####Return
 `Object` - [сущность][10] МойСклад
 
--------
 
 ###client.total([type,] query [, callback])
 Возвращает кол-во элементов в коллекции соответствующей запросу
@@ -170,7 +165,6 @@ var totalOrders = client.total('customerOrder', query);
 ####Return
 `Number` - количество сущностей
 
--------
 
 ##Сохранение сущностей
 
@@ -218,7 +212,6 @@ var order = client.save(order);
 ####Return
 `Object` - сохраненная [сущность][12] МойСклад
 
--------
 
 ###client.save([type,] entities [, callback])
 Создание или обновление [сущностей МойСклад][13]
@@ -244,7 +237,6 @@ var ordersUuids = client.save('customerOrder', newOrders);
 ####Return
 `Array` - массив идентификаторов сохраненных объектов
 
--------
 
 ##Получение остатков
 
@@ -333,7 +325,6 @@ var stock = client.stock(options);
 ]
 ```
 
--------
 
 ###client.stockForGood(options [, callback])
 Получение расшифровки остатков по указанному товару 
@@ -374,7 +365,6 @@ var options = {
 // TODO
 ```
 
--------
 
 ###client.slot(options [, callback])
 Получение остатков на складе с детализацией по сериям и местам хранения (ячейкам)
@@ -451,7 +441,6 @@ var slot = client.slot(options);
 ]
 ```
 
--------
 
 
   [1]: /wmakeev/moysklad-client/wiki/query
