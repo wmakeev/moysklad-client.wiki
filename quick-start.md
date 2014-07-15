@@ -1,5 +1,12 @@
 #Быстрый старт
 
+- [Taist](#taist---httptaist)
+- [JavaScript](#javascript)
+- [Google Script](#google-script3)
+- [Node.js](#nodejs)
+    - [Асинхронный режим](#асинхронный-режим)
+    - [Синхронный режим](#синхронный-режим)
+
 ##Taist - http://tai.st
  1. Установить и активировать для Google Chrome расширение [Taist][1]
  2. Активировать Taist-аддон [Библиотека moysklad-client][2] 
@@ -71,6 +78,7 @@
  8. В меню **Вид - Журналы** последняя запись лога будет содержать номер заказа покупателя.
 
 ##Node.js
+###Асинхронный режим
 
 1. Установить пакет:
 
@@ -90,6 +98,43 @@
         .first(function (err, order) {
             console.log(order.name);
         });
+
+    ```
+3. В консоль будет выведен номер заказа покупателя.
+ 
+###Синхронный режим
+
+
+1. Установить пакеты:
+
+    ```bash
+    $ npm install moysklad-client
+    ```
+    
+    ```bash
+    $ npm install sync
+    ```
+    Библиотека `sync` основана на [node-fibers](https://github.com/laverdet/node-fibers) дает удобный интерфейс для получения возможности выполнять код в синхронном режиме в рамках среды Node.js. Что очень удобно при написании бизнес логики.
+
+2. Подключить библиотеки и выполнить код:
+
+    ```js
+    var Sync = require('sync'),
+        client = require('moysklad-client').createClient();
+
+    Sync(function () {
+        // Внутри этой функции можно писать синхронный код
+        
+        var order = client.from('customerOrder')
+            .sort('moment', 'desc')
+            .first();
+
+        return order.name;
+
+    }, function (err, data) {
+        if (err) console.error(err);
+        console.log(data);
+    });
 
     ```
 3. В консоль будет выведен номер заказа покупателя.
