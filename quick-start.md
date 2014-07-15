@@ -4,8 +4,8 @@
 - [JavaScript](#javascript)
 - [Google Script](#google-script3)
 - [Node.js](#nodejs)
-    - [Асинхронный режим](#асинхронный-режим)
-    - [Синхронный режим](#синхронный-режим)
+    - [Асинхронный режим](#%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D1%80%D0%B5%D0%B6%D0%B8%D0%BC)
+    - [Синхронный режим](#%D0%A1%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D1%80%D0%B5%D0%B6%D0%B8%D0%BC)
 
 ##Taist - http://tai.st
  1. Установить и активировать для Google Chrome расширение [Taist][1]
@@ -23,6 +23,8 @@
     ```js
     Object {TYPE_NAME: "moysklad.customerOrder", … }
     ```
+
+[перейти к заголовку](#%D0%91%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9-%D1%81%D1%82%D0%B0%D1%80%D1%82)
 
 ##JavaScript
 
@@ -47,7 +49,9 @@
     ```js
     Object {TYPE_NAME: "moysklad.customerOrder", … }
     ```
- 
+
+[перейти к заголовку](#%D0%91%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9-%D1%81%D1%82%D0%B0%D1%80%D1%82)
+
 ##[Google Script][3]
 
  1. На странице http://www.google.com/script/start/ нажать на **Start Scripting** 
@@ -76,6 +80,8 @@
     ```
  7. Выполнить функцию `myFunction`, поддтвердив запрос авторизации скрипта Google (при первом запуске)
  8. В меню **Вид - Журналы** последняя запись лога будет содержать номер заказа покупателя.
+
+[перейти к заголовку](#%D0%91%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9-%D1%81%D1%82%D0%B0%D1%80%D1%82)
 
 ##Node.js
 ###Асинхронный режим
@@ -139,7 +145,7 @@
     ```
 3. В консоль будет выведен номер заказа покупателя.
  
-
+[перейти к заголовку](#%D0%91%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9-%D1%81%D1%82%D0%B0%D1%80%D1%82)
 
   [1]: https://chrome.google.com/webstore/detail/taist/ncjnldelleedgcfhiohlnccpgfaigbef
   [2]: http://www.tai.st/addons/ms-moysklad-client
