@@ -1,9 +1,35 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [**Query**](#query)
+  - [Создание запроса](#создание-запроса)
+    - [createQuery](#clientcreatequeryqueryobj--options)
+    
+  - [Формирование запроса](#формирование-запроса)
+    - [select](#queryselectobj--)
+    - [query.filter(key, value)](#queryfilterkey-value)
+    - [query.uuids(value)](#queryuuidsvalue)
+    
+  - [Параметры запроса](#параметры-запроса)
+    - [query.skip → query.start](#queryskip-→-querystart)
+    - [query.start(num)](#querystartnum)
+    - [query.limit → query.count](#querylimit-→-querycount)
+    - [query.count(num)](#querycountnum)
+    - [query.page(num, size)](#querypagenum-size)
+    - [query.orderBy → query.sort](#queryorderby-→-querysort)
+    - [query.sort(name [, sortMode])](#querysortname--sortmode)
+    - [query.sortMode(mode)](#querysortmodemode)
+    - [query.fileContent(bool)](#queryfilecontentbool)
+    - [query.showArchived(bool)](#queryshowarchivedbool)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 #**Query**
 
 Объект с набором методов, позволяющих сформировать расширенный запрос к сервису МойСклад на выборку сущностей.
 
 ##Создание запроса
-###client.createQuery([queryObj], [options])
+###client.createQuery([queryObj] [, options])
 Создание экземпляра запроса
 ```js
 var query = require('moysklad-client').createQuery();
@@ -20,7 +46,7 @@ var query = client.createQuery({ applicable: true }, { sortBy: 'moment' });
 ```
 
 ##Формирование запроса
-###query.select(obj, [...])
+###query.select(obj [, ...])
 Основной метод для составления сложных запросов. Синтаксис запросов совместим с популярной объектной БД [MongoDb][1] (за исключением ряда методов). 
 ```js
 query.select({ applicable: true });
@@ -96,7 +122,7 @@ query.select({ applicable: true });
 
 1. Оператор `$in`
     ```js
-    {$in: ['Оформлен', 'Принят']}
+    {'state.name': {$in: ['Оформлен', 'Принят']}}
     ```
 
 2. Метод `client.anyOf`
@@ -120,11 +146,11 @@ query.select({ applicable: true });
 
 | Оператор |  Запись 1        |   Запись 2             | Запись 3
 |-------------|------------|------------------------|----------| 
-|   `<`      | `{$lt: value}`   | `query.$lt(value)`            | `query.lessThan(value)`            |
-|   `<=`      | `{$lte: value}`   | `query.$lte(value)`            | `query.lessThanOrEqualTo(value)`            |
-|   `>`      | `{$gt: value}`   | `query.$gt(value)`            | `query.greaterThen(value)`            |
-|   `>=`      |  `{$gte: value}` | `query.$gte(value)`              | `query.greaterThanOrEqualTo(value)`            |
-|   между      |  `{$gt: value1, $lt: value2}`  |    `query.$bt(value1, value2)`         | `query.between(value1, value2)`            |
+|   `<`      | `{$lt:value}`   | `query.$lt(value)`            | `query.lessThan(value)`            |
+|   `<=`      | `{$lte:value}`   | `query.$lte(value)`            | `query.lessThanOrEqualTo(value)`            |
+|   `>`      | `{$gt:value}`   | `query.$gt(value)`            | `query.greaterThen(value)`            |
+|   `>=`      |  `{$gte:value}` | `query.$gte(value)`              | `query.greaterThanOrEqualTo(value)`            |
+|   между      |  `{$gt:value1, $lt:value2}`  |    `query.$bt(value1, value2)`         | `query.between(value1, value2)`            |
 
  - Оператор `!=` не поддерживается API МойСклад.
  - В качестве значений фильтра может быть использована дата в формате [moment.js][2].
@@ -194,7 +220,7 @@ query
 Альтернативная запись метода `query.start`
 
 ###query.start(num)
-Задает смещение с начала выборки.
+Задает смещение с начала коллекции выборки.
 ```js
 query.start(100);
 ```
@@ -212,8 +238,6 @@ query.start(100);
 ```js
 query.count(10);
 ```
-Вызов метода без параметров вернет текущее значение `count`.
-
 Максимальное значение `count` не может быть больше 1000.
 
 ####Return
@@ -244,14 +268,14 @@ query.sort('moment');
 ```js
 query.sort('targetAgent.name', 'desc');
 ```
-По умолчанию (без указания поля для сортировки) объекты в выдаче упорядочиваются по идентификатору.
+По умолчанию объекты упорядочиваются по идентификатору.
 
 Направление сортировки можно указать отдельно методом `query.sortMode`.
 
 | Наименование| Тип        |   Описание             |
 |-------------|------------|------------------------|   
 |   name     | `String`   | наименование поля по которому проводится сортировка |
-| sortMode | `String` | опциональный параметр, определяющий направление сортировки (по умолчанию `"asc"` - по возрастанию)
+| sortMode | `String` | опциональный параметр, определяющий направление сортировки: `asc` - по возрастанию (по умолчанию), `desc` - по убыванию
 
 ####Return
 `this` - текущий запрос для цепочки вызовов или 
