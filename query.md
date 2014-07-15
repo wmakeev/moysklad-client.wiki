@@ -5,18 +5,18 @@
 - [Создание запроса](#%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0)
     - [createQuery](#clientcreatequeryqueryobj--options)
 
-- [Формирование запроса](#формирование-запроса)
+- [Формирование запроса](#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0)
     - [select](#queryselectobj--)
     - [filter](#queryfilterkey-value)
     - [uuids](#queryuuidsvalue)
 
-- [Параметры запроса](#параметры-запроса)
-    - [skip → start](#queryskip-→-querystart)
+- [Параметры запроса](#%D0%9F%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0)
+    - [skip → start](#queryskip--querystart)
     - [start](#querystartnum)
-    - [limit → count](#querylimit-→-querycount)
+    - [limit → count](#querylimit--querycount)
     - [count](#querycountnum)
     - [page](#querypagenum-size)
-    - [orderBy → sort](#queryorderby-→-querysort)
+    - [orderBy → sort](#queryorderby--querysort)
     - [sort](#querysortname--sortmode)
     - [sortMode](#querysortmodemode)
     - [fileContent](#queryfilecontentbool)
@@ -125,7 +125,6 @@ query.select({ applicable: true });
     ```
     ```js
     {'state.name': client.anyOf(['Оформлен', 'Принят'])} 
-    
     ```
     вместо `client.anyOf` можно использовать `client.$in`
     
@@ -169,6 +168,8 @@ var query    = moysklad.createQuery({
 ####Return
 `this` - текущий запрос для цепочки вызовов
 
+[перейти к заголовку](#query)
+
 ###query.filter(key, value)
 Добавляет к запросу условие фильтрации `value` по одному из свойств `key`. 
 Удобно использовать как краткую запись query.select, если необходимо задать лишь один параметр, либо при задании полей фильтра в цикле.
@@ -179,6 +180,8 @@ query.filter('state.name', 'Активный');
 
 ####Return
 `this` - текущий запрос для цепочки вызовов
+
+[перейти к заголовку](#query)
 
 ###query.uuids(value)
 Позволяет выбрать сущности по списку идентификаторов.
@@ -208,10 +211,14 @@ query
 ####Return
 `this` - текущий запрос для цепочки вызовов
 
+[перейти к заголовку](#query)
+
 ##Параметры запроса
 
 ###query.skip → query.start
 Альтернативная запись метода `query.start`
+
+[перейти к заголовку](#query)
 
 ###query.start(num)
 Задает смещение с начала коллекции выборки.
@@ -223,6 +230,8 @@ query.start(100);
 ####Return
 `this` - текущий запрос для цепочки вызовов или 
 `Number` - текущее значение (при вызове метода без параметров)
+
+[перейти к заголовку](#query)
 
 ###query.limit → query.count
 Альтернативная запись метода `query.count`
@@ -238,6 +247,8 @@ query.count(10);
 `this` - текущий запрос для цепочки вызовов или 
 `Number` - текущее значение (при вызове метода без параметров)
 
+[перейти к заголовку](#query)
+
 ###query.page(num, size)
 Задает выборку для элементов соответствующих странице `num` при размере страницы `size`. Упрощенная запись комбинации методов `start` и `count`.
 
@@ -249,6 +260,8 @@ query.page(5, 30);
 query.start((5 - 1) * 30).count(30);
 ```
 Максимальное значение `size` не может быть больше 1000.
+
+[перейти к заголовку](#query)
 
 ###query.orderBy → query.sort
 Альтернативная запись метода `query.sort`
@@ -275,6 +288,8 @@ query.sort('targetAgent.name', 'desc');
 `this` - текущий запрос для цепочки вызовов или 
 `String` - текущее значение `sort` (при вызове метода без параметров)
 
+[перейти к заголовку](#query)
+
 ###query.sortMode(mode)
 Задает направление сортировки выбираемых объектов. 
 Применяется совместно с методом `query.sort`.
@@ -291,6 +306,8 @@ query.sort('moment', 'desc');
 `this` - текущий запрос для цепочки вызовов или 
 `String` - текущее значение (при вызове метода без параметров)
 
+[перейти к заголовку](#query)
+
 ###query.fileContent(bool)
 Указывает на необходимость включать в тело запрашиваемой сущности содержимое прикрепленных файлов (документов, изображений).
 ```js
@@ -302,6 +319,8 @@ query.fileContent(true);
 `this` - текущий запрос для цепочки вызовов или 
 `Boolean` - текущее значение (при вызове метода без параметров)
 
+[перейти к заголовку](#query)
+
 ###query.showArchived(bool)
 Указывает на необходимость включать в выборку сущности находящиеся в архиве.
 ```js
@@ -312,6 +331,8 @@ query.showArchived(true);
 ####Return
 `this` - текущий запрос для цепочки вызовов или 
 `Boolean` - текущее значение (при вызове метода без параметров)
+
+[перейти к заголовку](#query)
 
   [1]: http://mongodb.github.io/node-mongodb-native/markdown-docs/queries.html#query-object
   [2]: http://momentjs.com/
