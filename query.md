@@ -1,28 +1,22 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-
-- [**Query**](#query)
-  - [Создание запроса](#создание-запроса)
+- [Создание запроса](#создание-запроса)
     - [createQuery](#clientcreatequeryqueryobj--options)
-    
-  - [Формирование запроса](#формирование-запроса)
-    - [select](#queryselectobj--)
-    - [query.filter(key, value)](#queryfilterkey-value)
-    - [query.uuids(value)](#queryuuidsvalue)
-    
-  - [Параметры запроса](#параметры-запроса)
-    - [query.skip → query.start](#queryskip-→-querystart)
-    - [query.start(num)](#querystartnum)
-    - [query.limit → query.count](#querylimit-→-querycount)
-    - [query.count(num)](#querycountnum)
-    - [query.page(num, size)](#querypagenum-size)
-    - [query.orderBy → query.sort](#queryorderby-→-querysort)
-    - [query.sort(name [, sortMode])](#querysortname--sortmode)
-    - [query.sortMode(mode)](#querysortmodemode)
-    - [query.fileContent(bool)](#queryfilecontentbool)
-    - [query.showArchived(bool)](#queryshowarchivedbool)
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+- [Формирование запроса](#формирование-запроса)
+    - [select](#queryselectobj--)
+    - [filter](#queryfilterkey-value)
+    - [uuids](#queryuuidsvalue)
+
+- [Параметры запроса](#параметры-запроса)
+    - [skip → start](#queryskip-→-querystart)
+    - [start](#querystartnum)
+    - [limit → count](#querylimit-→-querycount)
+    - [count](#querycountnum)
+    - [page](#querypagenum-size)
+    - [orderBy → sort](#queryorderby-→-querysort)
+    - [sort](#querysortname--sortmode)
+    - [sortMode](#querysortmodemode)
+    - [fileContent](#queryfilecontentbool)
+    - [showArchived](#queryshowarchivedbool)
 
 #**Query**
 
