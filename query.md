@@ -1,3 +1,7 @@
+#**Query**
+
+Объект с набором методов, позволяющих сформировать расширенный запрос к сервису МойСклад на выборку сущностей.
+
 - [Создание запроса](#создание-запроса)
     - [createQuery](#clientcreatequeryqueryobj--options)
 
@@ -17,10 +21,6 @@
     - [sortMode](#querysortmodemode)
     - [fileContent](#queryfilecontentbool)
     - [showArchived](#queryshowarchivedbool)
-
-#**Query**
-
-Объект с набором методов, позволяющих сформировать расширенный запрос к сервису МойСклад на выборку сущностей.
 
 ##Создание запроса
 ###client.createQuery([queryObj] [, options])
