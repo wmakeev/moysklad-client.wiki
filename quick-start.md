@@ -2,7 +2,7 @@
 
 - [Taist](#taist---httptaist)
 - [JavaScript](#javascript)
-- [Google Script](#google-script3)
+- [Google Script](#google-script)
 - [Node.js](#nodejs)
     - [Асинхронный режим](#%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D1%80%D0%B5%D0%B6%D0%B8%D0%BC)
     - [Синхронный режим](#%D0%A1%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D1%80%D0%B5%D0%B6%D0%B8%D0%BC)
@@ -120,7 +120,7 @@
     ```bash
     $ npm install sync
     ```
-    Библиотека `sync` основана на [node-fibers](https://github.com/laverdet/node-fibers) дает удобный интерфейс для получения возможности выполнять код в синхронном режиме в рамках среды Node.js. Что очень удобно при написании бизнес логики.
+    Библиотека `sync` основана на [node-fibers](https://github.com/laverdet/node-fibers), дает удобный интерфейс для выполнения кода в синхронном режиме в рамках среды Node.js, что очень удобно при написании бизнес логики.
 
 2. Подключить библиотеки и выполнить код:
 

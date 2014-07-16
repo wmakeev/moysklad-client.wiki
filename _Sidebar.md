@@ -1,9 +1,9 @@
 - [Введение](/wmakeev/moysklad-client/wiki)
 - [Быстрый старт](/wmakeev/moysklad-client/wiki/quick-start)
-    - [Taist](/wmakeev/moysklad-client/wiki/quick-start)
+    - [Taist](/wmakeev/moysklad-client/wiki/quick-start#taist---httptaist)
     - [JavaScript](/wmakeev/moysklad-client/wiki/quick-start#javascript)
     - [Google Script](/wmakeev/moysklad-client/wiki/quick-start#google-script)
-    - [Node.js](/wmakeev/moysklad-client/wiki/quick-start#google-script)
+    - [Node.js](/wmakeev/moysklad-client/wiki/quick-start#nodejs)
 - Описание API
     - [moysklad-client](/wmakeev/moysklad-client/wiki/moysklad)
         - [Создание](/wmakeev/moysklad-client/wiki/moysklad#moyskladcreateclientlogin-password)
@@ -16,4 +16,5 @@
         - [Создание](/wmakeev/moysklad-client/wiki/query#%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0)
         - [Формирование](/wmakeev/moysklad-client/wiki/query#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0)
         - [Параметры](/wmakeev/moysklad-client/wiki/query#%D0%9F%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0)
+    - [Lazy Load](/wmakeev/moysklad-client/wiki/lazy-load)
     
