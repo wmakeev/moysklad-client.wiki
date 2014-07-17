@@ -7,10 +7,10 @@
 
 - [Формирование запроса](#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0)
     - [select](#queryselectobj--)
-        - [выборка по значению](#%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%90%D0%A6%D0%98%D0%AF-%D0%9F%D0%9E-%D0%97%D0%9D%D0%90%D0%A7%D0%95%D0%9D%D0%98%D0%AE-%D0%9F%D0%9E%D0%9B%D0%AF-%D0%9E%D0%91%D0%AA%D0%95%D0%9A%D0%A2%D0%90)
-        - [выборка AND](#%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%90%D0%A6%D0%98%D0%AF-%D0%9F%D0%9E-%D0%9D%D0%95%D0%A1%D0%9A%D0%9E%D0%9B%D0%AC%D0%9A%D0%98%D0%9C-%D0%9F%D0%9E%D0%9B%D0%AF%D0%9C-and)
-        - [выборка OR](#%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%90%D0%A6%D0%98%D0%AF-%D0%9F%D0%9E-%D0%A1%D0%9F%D0%98%D0%A1%D0%9A%D0%A3-%D0%97%D0%9D%D0%90%D0%A7%D0%95%D0%9D%D0%98%D0%99-or)
-        - [выборка по условию](#%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%90%D0%A6%D0%98%D0%AF-%D0%9F%D0%9E-%D0%A3%D0%A1%D0%9B%D0%9E%D0%92%D0%98%D0%AE)
+        - [выборка по значению](#%%D0%92%D0%AB%D0%91%D0%9E%D0%A0%D0%9A%D0%90-%D0%9F%D0%9E-%D0%97%D0%9D%D0%90%D0%A7%D0%95%D0%9D%D0%98%D0%AE-%D0%9F%D0%9E%D0%9B%D0%AF)
+        - [выборка AND](#%D0%92%D0%AB%D0%91%D0%9E%D0%A0%D0%9A%D0%90-%D0%9F%D0%9E-%D0%9D%D0%95%D0%A1%D0%9A%D0%9E%D0%9B%D0%AC%D0%9A%D0%98%D0%9C-%D0%9F%D0%9E%D0%9B%D0%AF%D0%9C-and)
+        - [выборка OR](#%D0%92%D0%AB%D0%91%D0%9E%D0%A0%D0%9A%D0%90-%D0%9F%D0%9E-%D0%A1%D0%9F%D0%98%D0%A1%D0%9A%D0%A3-%D0%97%D0%9D%D0%90%D0%A7%D0%95%D0%9D%D0%98%D0%99-or)
+        - [выборка по условию](#%D0%92%D0%AB%D0%91%D0%9E%D0%A0%D0%9A%D0%90-%D0%9F%D0%9E-%D0%A3%D0%A1%D0%9B%D0%9E%D0%92%D0%98%D0%AE)
     - [filter](#queryfilterkey-value)
     - [uuids](#queryuuidsvalue)
 
@@ -36,7 +36,7 @@ var query = require('moysklad-client').createQuery();
 | Наименование| Тип        |   Описание             |
 |-------------|------------|------------------------|   
 |   queryObj  | `Object`   | Объект запроса         |
-| options     |   `Object`   | Параметры запроса
+| options     |   `Object`   | [Параметры запроса](#%D0%9F%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0)
 
 Пример создания запроса с параметрами:
 ```js
@@ -46,6 +46,17 @@ var query = client.createQuery({ applicable: true }, { sortBy: 'moment' });
 [перейти к заголовку](#query)
 
 ##Формирование запроса
+
+- [select](#queryselectobj--)
+    - [выборка по значению](#%%D0%92%D0%AB%D0%91%D0%9E%D0%A0%D0%9A%D0%90-%D0%9F%D0%9E-%D0%97%D0%9D%D0%90%D0%A7%D0%95%D0%9D%D0%98%D0%AE-%D0%9F%D0%9E%D0%9B%D0%AF)
+    - [выборка AND](#%D0%92%D0%AB%D0%91%D0%9E%D0%A0%D0%9A%D0%90-%D0%9F%D0%9E-%D0%9D%D0%95%D0%A1%D0%9A%D0%9E%D0%9B%D0%AC%D0%9A%D0%98%D0%9C-%D0%9F%D0%9E%D0%9B%D0%AF%D0%9C-and)
+    - [выборка OR](#%D0%92%D0%AB%D0%91%D0%9E%D0%A0%D0%9A%D0%90-%D0%9F%D0%9E-%D0%A1%D0%9F%D0%98%D0%A1%D0%9A%D0%A3-%D0%97%D0%9D%D0%90%D0%A7%D0%95%D0%9D%D0%98%D0%99-or)
+    - [выборка по условию](#%D0%92%D0%AB%D0%91%D0%9E%D0%A0%D0%9A%D0%90-%D0%9F%D0%9E-%D0%A3%D0%A1%D0%9B%D0%9E%D0%92%D0%98%D0%AE)
+- [filter](#queryfilterkey-value)
+- [uuids](#queryuuidsvalue)
+
+[перейти к заголовку](#query)
+
 ###query.select(obj [, ...])
 Основной метод для составления сложных запросов. Синтаксис запросов совместим с популярной объектной БД [MongoDb][1] (за исключением ряда методов). 
 ```js
@@ -223,6 +234,19 @@ query
 [перейти к заголовку](#query)
 
 ##Параметры запроса
+
+- [skip → start](#queryskip--querystart)
+- [start](#querystartnum)
+- [limit → count](#querylimit--querycount)
+- [count](#querycountnum)
+- [page](#querypagenum-size)
+- [orderBy → sort](#queryorderby--querysort)
+- [sort](#querysortname--sortmode)
+- [sortMode](#querysortmodemode)
+- [fileContent](#queryfilecontentbool)
+- [showArchived](#queryshowarchivedbool)
+
+[перейти к заголовку](#query)
 
 ###query.skip → query.start
 Альтернативная запись метода `query.start`

@@ -26,14 +26,15 @@ var query = client.from('customerOrder');
 ###client.load(type, uuid [, callback])
 Получение сущности по идентификатору 
 
+Синхронный режим
 ```js
 var invoiceUuid = '96a135f5-0290-11e4-37bb-002590a28eca';
 var invoice = client.load('invioceOut', invoiceUuid);
 ```
-Синхронный режим
+Асинхронный режим
 ```js
 client.load('invioceOut', invoiceUuid, function (err, invoice) {
-    if (err) // обработаем ошибку
+    if (err) throw err; 
     console.log(invoice.name);
 })
 ```

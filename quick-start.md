@@ -129,7 +129,7 @@
         client = require('moysklad-client').createClient();
 
     Sync(function () {
-        // Внутри этой функции можно писать синхронный код
+        // Внутри этой функции можно размещать синхронный код
         
         var order = client.from('customerOrder')
             .sort('moment', 'desc')
