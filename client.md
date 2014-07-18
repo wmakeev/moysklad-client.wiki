@@ -41,6 +41,7 @@ var client = moysklad.createClient('login@account', 'password');
 |   `login`   | `String`   | логин пользователя с правами доступа к обмену данными            | нет
 |   `password`| `String`   | пароль            | нет
 
+[перейти к заголовку](#client)
 
 ##Авторизация
 
@@ -88,6 +89,8 @@ client.setAuth(
 ####Return
 `this` - для цепочки вызовов
 
+[перейти к заголовку](#client)
+
 ##Создание запроса
 
 ###client.from(type)
@@ -130,8 +133,14 @@ var order = client.from('customerOrder')
 ####Return
 `Object` - объект [запроса][5]
 
+[перейти к заголовку](#client)
 
 ##Получение сущностей
+
+- [load](#clientloadtype-uuiduuidsquery--options--callback)
+- [chain](#clientchaintype-uuiduuidsquery--options--callback)
+- [first](#clientfirsttype-query--options--callback)
+- [total](#clienttotaltype-query--options--callback)
 
 ###client.load([type,] {uuid|uuids|query} [, options] [, callback])
 Получение сущности по идентификатору `uuid`, списку идентификаторов `uuids` или [запросу][6] `query`.
@@ -193,7 +202,7 @@ var demands = client.load('demand', demandsUuids);
  1. `Object` - [сущность][13] МойСклад, если указан идентификатор `uuid`
  2. `Array` - [коллекция объектов][14] МойСклад, если указан список идентификаторов `uuids` или запрос `query`
 
-
+[перейти к заголовку](#client)
 
 
 ###client.chain([type,] {uuid|uuids|query} [, options] [, callback])
@@ -217,6 +226,7 @@ var ordersNames = client.chain('customerOrder', query)
 ####Return
 `Object` - объект обертка, см. [`lodash.chain`][18]
 
+[перейти к заголовку](#client)
 
 ###client.first([type,] query [, options] [, callback])
 Возвращает первый объект из коллекции соответствующей запросу
@@ -233,6 +243,8 @@ var order = client.first('customerOrder', query);
 
 ####Return
 `Object` - [сущность][20] МойСклад
+
+[перейти к заголовку](#client)
 
 
 ###client.total([type,] query [, options] [, callback])
@@ -254,6 +266,7 @@ var totalOrders = client.total('customerOrder', query);
 ####Return
 `Number` - количество сущностей
 
+[перейти к заголовку](#client)
 
 ##Сохранение сущностей
 
@@ -312,6 +325,8 @@ var ordersUuids = client.save('customerOrder', newOrders);
 ####Return
 `Object` - сохраненная [сущность][23] МойСклад или массив `Array` идентификаторов сохранненных сущностей.
 
+[перейти к заголовку](#client)
+
 ##Опции `client.options`
 Дополнительные настройки клиента
 
@@ -331,7 +346,13 @@ var orders = client.from('customerOrder').uuids(uuids).load();
 
 Для [GoogleScript][27], учитывая низкую производительность и ряд ограничений, для надежной работы рекомендуется установить значение в среднем от 20 до 30, в зависимости от размера получаемых сущностей. 
 
+[перейти к заголовку](#client)
+
 ##Получение остатков
+
+- [stock](#clientstockoptions-callback)
+- [stockForGood](#clientstockforgoodoptions--callback)
+- [slot](#clientslotoptions--callback)
 
 > Методы получения остатков работают на основе JSON сервисов, поэтому результаты ответа сервера возвращаются без каких-либо преобразований со стороны библиотеки.
 
@@ -418,6 +439,7 @@ var stock = client.stock(options);
 ]
 ```
 
+[перейти к заголовку](#client)
 
 ###client.stockForGood(options [, callback])
 Получение расшифровки остатков по указанному товару 
@@ -458,6 +480,7 @@ var options = {
 // TODO
 ```
 
+[перейти к заголовку](#client)
 
 ###client.slot(options [, callback])
 Получение остатков на складе с детализацией по сериям и местам хранения (ячейкам)
@@ -534,7 +557,12 @@ var slot = client.slot(options);
 ]
 ```
 
+[перейти к заголовку](#client)
+
 ##Взаиморасчеты
+
+- [mutualSettlement](#clientmutualsettlementoptions--callback)
+- [mutualSettlementForCustomer](#clientmutualsettlementforcustomercustomeruuid--options--callback)
 
 > Методы получения взаиморасчетов на основе JSON сервисов, поэтому результаты ответа сервера возвращаются без каких-либо преобразований со стороны библиотеки.
 
@@ -596,6 +624,8 @@ var mutualSettlement = client.mutualSettlement(options);
     ...
 ]
 ```
+
+[перейти к заголовку](#client)
 
 ###client.mutualSettlementForCustomer(customerUuid [, options] [, callback])
 Получение детальной информации по взаиморасчетам с контрагентом за последние 30 дней (месяц) в детализации по документам.
@@ -707,6 +737,7 @@ var mutualSettlement = client.mutualSettlement('ac6d8ca5-ba93-4dd4-8221-e419e2b5
 ]
 ```
 
+[перейти к заголовку](#client)
 
   [1]: https://developers.google.com/apps-script/reference/properties/properties-service
   [2]: /wmakeev/moysklad-client/wiki/quick-start#taist---httptaist
