@@ -46,7 +46,7 @@ var client = moysklad.createClient('login@account', 'password');
 ##Авторизация
 
 ####client.setAuth([login, password])
-Логин и пароль для доступа к сервису можно указать при [создании экзепляра клиента]() либо после через вызов метода `client.setAuth`.
+Логин и пароль для доступа к сервису можно указать при [создании экзепляра клиента][1] либо после через вызов метода `client.setAuth`.
 ```js
 var moysklad = require('moysklad-client');
 var client = moysklad.createClient();
@@ -66,7 +66,7 @@ client.setAuth('login@account', 'password');
 Логин и пароль можно задать в переменных окружения `MOYSKLAD_LOGIN` и `MOYSKLAD_PASSWORD` соответственно. Во время авторизации библиотека считает логин и пароль из указанных переменных.
 
 ####Google Script
-Логин и пароль можно сохранить в [пользовательских настройках][1] скрипта с ключами `MOYSKLAD_LOGIN` и `MOYSKLAD_PASSWORD` соответственно.
+Логин и пароль можно сохранить в [пользовательских настройках][2] скрипта с ключами `MOYSKLAD_LOGIN` и `MOYSKLAD_PASSWORD` соответственно.
 ```js
 var userProperties = PropertiesService.getUserProperties();
 
@@ -84,7 +84,7 @@ client.setAuth(
 ```
 
 ####Taist (Браузер)
-При подключении библиотеки к контексту рабочей вкладки приложения МойСклад логин и пароль указывать не обязательно (см. раздел [Быстрый старт - Taist][2]). Обращение к сервису будет осуществляться в рамках прав текущего пользователя.
+При подключении библиотеки к контексту рабочей вкладки приложения МойСклад логин и пароль указывать не обязательно (см. раздел [Быстрый старт - Taist][3]). Обращение к сервису будет осуществляться в рамках прав текущего пользователя.
 
 ####Return
 `this` - для цепочки вызовов
@@ -94,16 +94,16 @@ client.setAuth(
 ##Создание запроса
 
 ###client.from(type)
-Возвращает объект [запроса][3] для типа сущности `type`, привязанный к текущему экзепляру клиента `client`. Используется для краткой записи сложных запросов.
+Возвращает объект [запроса][4] для типа сущности `type`, привязанный к текущему экзепляру клиента `client`. Используется для краткой записи сложных запросов.
 ```js
 var query = client.from('customerOrder');
 ```
 Запрос, полученный методом `client.from`, отличается от простого запроса, созданного с помощью [`createQuery`](/wmakeev/moysklad-client/wiki/query#clientcreatequeryqueryobj--options), тем, что расширен [методами клиента]() `client`: 
 
- - [`load`]()
- - [`first`]()
- - [`total`]()
- - [`chain`]()
+ - [`load`][5]
+ - [`first`][6]
+ - [`total`][7]
+ - [`chain`][8]
  
 и содержит информацию о типе запрашиваемой сущности. 
 
@@ -123,7 +123,7 @@ var order = client.from('customerOrder')
     });
 ```
 
-Подробная информация о составлении запросов представлена в разделе [`Query`][4].
+Подробная информация о составлении запросов представлена в разделе [`Query`][9].
 
 ####Параметры
 | Наименование| Тип        |   Описание             |
@@ -131,7 +131,7 @@ var order = client.from('customerOrder')
 |   `type`      | `String`   | тип объекта            |
 
 ####Return
-`Object` - объект [запроса][5]
+`Object` - объект [запроса][10]
 
 [перейти к заголовку](#client)
 
@@ -143,7 +143,7 @@ var order = client.from('customerOrder')
 - [total](#clienttotaltype-query--options--callback)
 
 ###client.load([type,] {uuid|uuids|query} [, options] [, callback])
-Получение сущности по идентификатору `uuid`, списку идентификаторов `uuids` или [запросу][6] `query`.
+Получение сущности по идентификатору `uuid`, списку идентификаторов `uuids` или [запросу][11] `query`.
 
 #### Получение сущности по идентификатору `uuid`
 `client.load(type, uuid [, options] [, callback])`
@@ -179,7 +179,7 @@ var demands = client.load('demand', demandsUuids);
     var orders = client.load('customerOrder', query);
     ```
     
-2. Запрос сформированный методом [`client.from`][7]
+2. Запрос сформированный методом [`client.from`][12]
     
     ```js
     var query = client.from('customerOrder')
@@ -193,22 +193,22 @@ var demands = client.load('demand', demandsUuids);
 ####Параметры
 | Наименование| Тип        |   Описание             | Обязательный  |
 |-------------|------------|------------------------|---------------|
-|   `type`      | `String`   | тип объекта            | тип сущности указывать не обязательно, если указан запрос сформированный методом [`client.from`][8]   |
-|   `uuid`, `uuids` или `query`      | `String`, `Array` или [`Query`][9]  | идентификатор сущности, массив идентификаторов или [запрос][10] | да   |
-|   `options`   | `Object`   | [параметры запроса][11] можно указать если передан список идентификаторов `uuids` или запрос `query`, при получении сущности [по идентификатору](#) `uuid` допускается только один параметр - [`fileContent`][12] в формате `{fileContent: true}`, по умолчанию `false`.       | нет   |
+|   `type`      | `String`   | тип объекта            | тип сущности указывать не обязательно, если указан запрос сформированный методом [`client.from`][13]   |
+|   `uuid`, `uuids` или `query`      | `String`, `Array` или [`Query`][14]  | идентификатор сущности, массив идентификаторов или [запрос][15] | да   |
+|   `options`   | `Object`   | [Параметры запроса][16] можно указать если передан список идентификаторов `uuids` или запрос `query`. При получении сущности по идентификатору допускается только один параметр - [`fileContent`][17] в формате `{fileContent: true}`, по умолчанию `false`.       | нет   |
 |   `callback`  | `Function` | `function (err, data)`      | нет  |
 
 ####Return
- 1. `Object` - [сущность][13] МойСклад, если указан идентификатор `uuid`
- 2. `Array` - [коллекция объектов][14] МойСклад, если указан список идентификаторов `uuids` или запрос `query`
+ 1. `Object` - [сущность][18] МойСклад, если указан идентификатор `uuid`
+ 2. `Array` - [коллекция объектов][19] МойСклад, если указан список идентификаторов `uuids` или запрос `query`
 
 [перейти к заголовку](#client)
 
 
 ###client.chain([type,] {uuid|uuids|query} [, options] [, callback])
-Получает сущность или коллекцию сущностей согласно параметрам и возвращает результат обернутый методом [`lodash.chain`][15].
+Получает сущность или коллекцию сущностей согласно параметрам и возвращает результат обернутый методом [`lodash.chain`][20].
 
-Пример с применением метода [`lodash.pluck`][16]
+Пример с применением метода [`lodash.pluck`][21]
 ```js
 var query = require('moysklad-client').createQuery()
     .select({ applicable: true })
@@ -221,10 +221,10 @@ var ordersNames = client.chain('customerOrder', query)
 ```
 
 ####Параметры
-Конфигурация параметров аналогична методу [`client.load`][17]
+Конфигурация параметров аналогична методу [`client.load`][22]
 
 ####Return
-`Object` - объект обертка, см. [`lodash.chain`][18]
+`Object` - объект обертка, см. [`lodash.chain`][23]
 
 [перейти к заголовку](#client)
 
@@ -239,10 +239,10 @@ var order = client.first('customerOrder', query);
 ```
 
 ####Параметры
-Описание параметров см. [`client.load`][19]
+Описание параметров см. [`client.load`][24]
 
 ####Return
-`Object` - [сущность][20] МойСклад
+`Object` - [сущность][25] МойСклад
 
 [перейти к заголовку](#client)
 
@@ -261,7 +261,7 @@ var totalOrders = client.total('customerOrder', query);
 ```
 
 ####Параметры
-Описание параметров см. [`client.load`][21]
+Описание параметров см. [`client.load`][26]
 
 ####Return
 `Number` - количество сущностей
@@ -271,7 +271,7 @@ var totalOrders = client.total('customerOrder', query);
 ##Сохранение сущностей
 
 ###client.save([type,] {entity|entities} [, callback])
-Сохранение новой или обновление [сущности МойСклад][22]
+Сохранение новой или обновление [сущности МойСклад][27]
 
 ```js
 var newOrder = {
@@ -323,7 +323,7 @@ var ordersUuids = client.save('customerOrder', newOrders);
 |   `callback`  | `Function` | `function (err, data)`      | нет |
 
 ####Return
-`Object` - сохраненная [сущность][23] МойСклад или массив `Array` идентификаторов сохранненных сущностей.
+`Object` - сохраненная [сущность][28] МойСклад или массив `Array` идентификаторов сохранненных сущностей.
 
 [перейти к заголовку](#client)
 
@@ -331,7 +331,7 @@ var ordersUuids = client.save('customerOrder', newOrders);
 Дополнительные настройки клиента
 
 ###options.filterLimit
-Максимальное кол-во элементов [в фильтре по списку значений][26] при составлении запроса к сервису. Если кол-во элементов больше установленного лимита, то запрос будет автоматически разбит на несколько составных запросов.
+Максимальное кол-во элементов [в фильтре по списку значений][29] при составлении запроса к сервису. Если кол-во элементов больше установленного лимита, то запрос будет автоматически разбит на несколько составных запросов.
 
 ```js
 var uuids = [ ... ]; // массив из 70 идентификаторов
@@ -344,7 +344,7 @@ var orders = client.from('customerOrder').uuids(uuids).load();
 
 Значение по умолчанию - **50**
 
-Для [GoogleScript][27], учитывая низкую производительность и ряд ограничений, для надежной работы рекомендуется установить значение в среднем от 20 до 30, в зависимости от размера получаемых сущностей. 
+Для [GoogleScript][30], учитывая низкую производительность и ряд ограничений, для надежной работы рекомендуется установить значение в среднем от 20 до 30, в зависимости от размера получаемых сущностей. 
 
 [перейти к заголовку](#client)
 
@@ -377,7 +377,7 @@ var stock = client.stock(options);
 #####Свойства объекта `options`:
 | Наименование| Тип        |   Описание             | 
 |-------------|------------|------------------------|   
-|   `moment`      | `Date` или [`moment`][28]   | момент времени, на который необходимо получить остатки (текущий момент времени по умолчанию)            |
+|   `moment`      | `Date` или [`moment`][31]   | момент времени, на который необходимо получить остатки (текущий момент времени по умолчанию)            |
 |   `goodUuid`      | `String`   | uuid товара или папки товаров, по которым необходимо получить остатки |
 |   `goodName`  | `String` | название товара или часть названия товаров, по которым необходимо получить остатки      |
 |   `storeUuid`  | `String` | uuid склада, в рамках которого необходимо получить остатки      |
@@ -462,7 +462,7 @@ var options = {
 #####Свойства объекта `options`:
 | Наименование| Тип        |   Описание             | 
 |-------------|------------|------------------------|   
-|   `moment`      | `Date` или [`moment`][29]   | момент времени, на который необходимо получить остатки (текущий момент времени по умолчанию)            |
+|   `moment`      | `Date` или [`moment`][32]   | момент времени, на который необходимо получить остатки (текущий момент времени по умолчанию)            |
 |   `goodUuid`      | `String`   | uuid товара, по которому запрошена детализация остатков (**пустое значение не допускается**) |
 |   `storeUuid`  | `String` | uuid склада, в рамках которого необходимо получить остатки      |
 
@@ -596,8 +596,8 @@ var mutualSettlement = client.mutualSettlement(options);
 #####Свойства объекта `options`:
 | Наименование| Тип        |   Описание             |
 |-------------|------------|------------------------|
-|   `from`      | `Date` или [`moment`][28]    | дата начала периода| 
-|   `to`      | `Date` или [`moment`][28]    | дата начала периода|
+|   `from`      | `Date` или [`moment`][33]    | дата начала периода| 
+|   `to`      | `Date` или [`moment`][34]    | дата начала периода|
 |   `organizationUuid`      | `String`    | идентификатор организации| 
 |   `agentUuid`      | `String`    | идентификатор контрагента| 
 |   `contractUuid`      | `String`    | идентификатор договора| 
@@ -739,32 +739,38 @@ var mutualSettlement = client.mutualSettlement('ac6d8ca5-ba93-4dd4-8221-e419e2b5
 
 [перейти к заголовку](#client)
 
-  [1]: https://developers.google.com/apps-script/reference/properties/properties-service
-  [2]: /wmakeev/moysklad-client/wiki/quick-start#taist---httptaist
-  [3]: /wmakeev/moysklad-client/wiki/query
+
+  [1]: #moyskladcreateclientlogin-password
+  [2]: https://developers.google.com/apps-script/reference/properties/properties-service
+  [3]: /wmakeev/moysklad-client/wiki/quick-start#taist---httptaist
   [4]: /wmakeev/moysklad-client/wiki/query
-  [5]: /wmakeev/moysklad-client/wiki/query
-  [6]: /wmakeev/moysklad-client/wiki/query
-  [7]: #clientfromtype
-  [8]: /wmakeev/moysklad-client/wiki/client#clientfromtype
+  [5]: #clientloadtype-uuiduuidsquery--options--callback
+  [6]: #clientfirsttype-query--options--callback
+  [7]: #clienttotaltype-query--options--callback
+  [8]: #clientchaintype-uuiduuidsquery--options--callback
   [9]: /wmakeev/moysklad-client/wiki/query
   [10]: /wmakeev/moysklad-client/wiki/query
-  [11]: /wmakeev/moysklad-client/wiki/query#%D0%9F%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0
-  [12]: /wmakeev/moysklad-client/wiki/query#queryfilecontentbool
-  [13]: /wmakeev/moysklad-client/wiki/entity
-  [14]: /wmakeev/moysklad-client/wiki/collection
-  [15]: http://lodash.com/docs#chain
-  [16]: http://lodash.com/docs#pluck
-  [17]: #clientloadtype-query--callback
-  [18]: http://lodash.com/docs#chain
-  [19]: #clientloadtype-query--callback
-  [20]: /wmakeev/moysklad-client/wiki/entity
-  [21]: #clientloadtype-query--callback
-  [22]: /wmakeev/moysklad-client/wiki/entity
-  [23]: /wmakeev/moysklad-client/wiki/entity
-  [24]: /wmakeev/moysklad-client/wiki/entity
+  [11]: /wmakeev/moysklad-client/wiki/query
+  [12]: #clientfromtype
+  [13]: /wmakeev/moysklad-client/wiki/client#clientfromtype
+  [14]: /wmakeev/moysklad-client/wiki/query
+  [15]: /wmakeev/moysklad-client/wiki/query
+  [16]: /wmakeev/moysklad-client/wiki/query#%D0%9F%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0
+  [17]: /wmakeev/moysklad-client/wiki/query#queryfilecontentbool
+  [18]: /wmakeev/moysklad-client/wiki/entity
+  [19]: /wmakeev/moysklad-client/wiki/collection
+  [20]: http://lodash.com/docs#chain
+  [21]: http://lodash.com/docs#pluck
+  [22]: #clientloadtype-query--callback
+  [23]: http://lodash.com/docs#chain
+  [24]: #clientloadtype-query--callback
   [25]: /wmakeev/moysklad-client/wiki/entity
-  [26]: /wmakeev/moysklad-client/wiki/query#%D0%92%D0%AB%D0%91%D0%9E%D0%A0%D0%9A%D0%90-%D0%9F%D0%9E-%D0%A1%D0%9F%D0%98%D0%A1%D0%9A%D0%A3-%D0%97%D0%9D%D0%90%D0%A7%D0%95%D0%9D%D0%98%D0%99-or
-  [27]: https://developers.google.com/apps-script/
-  [28]: http://momentjs.com/
-  [29]: http://momentjs.com/
+  [26]: #clientloadtype-query--callback
+  [27]: /wmakeev/moysklad-client/wiki/entity
+  [28]: /wmakeev/moysklad-client/wiki/entity
+  [29]: /wmakeev/moysklad-client/wiki/query#%D0%92%D0%AB%D0%91%D0%9E%D0%A0%D0%9A%D0%90-%D0%9F%D0%9E-%D0%A1%D0%9F%D0%98%D0%A1%D0%9A%D0%A3-%D0%97%D0%9D%D0%90%D0%A7%D0%95%D0%9D%D0%98%D0%99-or
+  [30]: https://developers.google.com/apps-script/
+  [31]: http://momentjs.com/
+  [32]: http://momentjs.com/
+  [33]: http://momentjs.com/
+  [34]: http://momentjs.com/
