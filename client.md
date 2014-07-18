@@ -1,57 +1,151 @@
 #**client**
+Объект включающий базовые методы для обмена данными с МойСклад.
 
-Экземпляр точки доступа к API МойСклад
+
+- [Создание клиента](#создание-клиента)
+    - [createClient](#moyskladcreateclientlogin-password)
+- [Авторизация](#авторизация)
+    - [setAuth](#clientsetauthlogin-password)
+- [Создание запроса](#создание-запроса)
+    - [from](#clientfromtype)
+- [Получение сущностей](#получение-сущностей)
+    - [load](#clientloadtype-uuid|uuids|query--options--callback)
+    - [chain](#clientchaintype-uuid|uuids|query--options--callback)
+    - [first](#clientfirsttype-query--options--callback)
+    - [total](#clienttotaltype-query--options--callback)
+- [Сохранение сущностей](#сохранение-сущностей)
+    - [save](#clientsavetype-entity--callback)
+- [Опции `client.options`](#опции-client)
+    - [filterLimit](#clientoptions)
+- [Получение остатков](#получение-остатков)
+    - [stock](#clientstockoptions-callback)
+    - [stockForGood](#clientstockforgoodoptions--callback)
+    - [slot](#clientslotoptions--callback)
+- [Взаиморасчеты](#получение-остатков)
+    - [mutualSettlement](#clientstockoptions-callback)
+    - [mutualSettlementForCustomer](#clientstockforgoodoptions--callback)
+
+##Создание клиента
+
+###moysklad.createClient([login, password])
+Создает экземпляр клиента - точка доступа к API МойСклад
 
 ```js
-var client = require('moysklad-client').createClient()
+var moysklad = require('moysklad-client');
+var client = moysklad.createClient('login@account', 'password');
 ```
 
+####Параметры
+| Наименование| Тип        |   Описание             | Обязательный  |
+|-------------|------------|------------------------|---------------|
+|   `login`   | `String`   | логин пользователя с правами доступа к обмену данными            | нет
+|   `password`| `String`   | пароль            | нет
+
+
+##Авторизация
+
+####client.setAuth([login, password])
+Логин и пароль для доступа к сервису можно указать при [создании экзепляра клиента]() либо после через вызов метода `client.setAuth`.
+```js
+var moysklad = require('moysklad-client');
+var client = moysklad.createClient();
+..
+client.setAuth('login@account', 'password');
+```
+
+####Параметры
+| Наименование| Тип        |   Описание             | Обязательный  |
+|-------------|------------|------------------------|---------------|
+|   `login`   | `String`   | логин пользователя с правами доступа к обмену данными            | да
+|   `password`| `String`   | пароль            | да
+
+Кириллическое имя пользователя и пароль не подходят для авторизации. Чтобы обойти это ограничение, вы можете использовать вместо имени пользователя почтовый адрес, указанный при регистрации учетной записи. Если почтовый адрес указан в более чем одной учетной записи пользователя, то в качестве логина его использовать уже нельзя.
+
+####Node.js
+Логин и пароль можно задать в переменных окружения `MOYSKLAD_LOGIN` и `MOYSKLAD_PASSWORD` соответственно. Во время авторизации библиотека считает логин и пароль из указанных переменных.
+
+####Google Script
+Логин и пароль можно сохранить в [пользовательских настройках][1] скрипта с ключами `MOYSKLAD_LOGIN` и `MOYSKLAD_PASSWORD` соответственно.
+```js
+var userProperties = PropertiesService.getUserProperties();
+
+// Сохранить пароль в пользовательском контексте скрипта (один раз для каждого скрипта)
+userProperties.setProperties({
+    'MOYSKLAD_LOGIN'    : login,
+    'MOYSKLAD_PASSWORD' : password
+});
+    
+// Прочитать логин и пароль и установить данные в клиенте перед началом работы
+client.setAuth(
+  userProperties.getProperty('MOYSKLAD_LOGIN'),
+  userProperties.getProperty('MOYSKLAD_PASSWORD')
+);
+```
+
+####Taist (Браузер)
+При подключении библиотеки к контексту рабочей вкладки приложения МойСклад логин и пароль указывать не обязательно (см. раздел [Быстрый старт - Taist][2]). Обращение к сервису будет осуществляться в рамках прав текущего пользователя.
+
+####Return
+`this` - для цепочки вызовов
+
+##Создание запроса
+
 ###client.from(type)
-Возвращает объект [запроса][1] для типа сущности `type` привязанный к экзепляру клиента `client`
+Возвращает объект [запроса][3] для типа сущности `type`, привязанный к текущему экзепляру клиента `client`. Используется для краткой записи сложных запросов.
 ```js
 var query = client.from('customerOrder');
 ```
-[TODO Описать особенность возвращаемого query]
+Запрос, полученный методом `client.from`, отличается от простого запроса, созданного с помощью [`createQuery`](/wmakeev/moysklad-client/wiki/query#clientcreatequeryqueryobj--options), тем, что расширен [методами клиента]() `client`: 
 
-####Parameters
+ - [`load`]()
+ - [`first`]()
+ - [`total`]()
+ - [`chain`]()
+ 
+и содержит информацию о типе запрашиваемой сущности. 
+
+Поэтому, при вызове перечисленных выше методов из сформированного запроса, передавать тип сущности `type` и запрос `query` не требуется,
+
+```js
+var order = client.from('customerOrder').first();
+```
+
+но могут быть переданы остальные необязательные параметры `options` и `callback`.
+
+```js
+var order = client.from('customerOrder')
+    .first({ fileContent: true }, function (err, data) {
+        if (err) throw err;
+        console.log(data.name);
+    });
+```
+
+Подробная информация о составлении запросов представлена в разделе [`Query`][4].
+
+####Параметры
 | Наименование| Тип        |   Описание             |
 |-------------|------------|------------------------|   
-|   type      | `String`   | тип объекта            |
+|   `type`      | `String`   | тип объекта            |
 
 ####Return
-`Object` - объект [запроса][2]
+`Object` - объект [запроса][5]
+
 
 ##Получение сущностей
 
-###client.load(type, uuid [, callback])
-Получение сущности по идентификатору 
+###client.load([type,] {uuid|uuids|query} [, options] [, callback])
+Получение сущности по идентификатору `uuid`, списку идентификаторов `uuids` или [запросу][6] `query`.
 
-Синхронный режим
+#### Получение сущности по идентификатору `uuid`
+`client.load(type, uuid [, options] [, callback])`
+
 ```js
 var invoiceUuid = '96a135f5-0290-11e4-37bb-002590a28eca';
 var invoice = client.load('invioceOut', invoiceUuid);
 ```
-Асинхронный режим
-```js
-client.load('invioceOut', invoiceUuid, function (err, invoice) {
-    if (err) throw err; 
-    console.log(invoice.name);
-})
-```
 
-####Parameters
-| Наименование| Тип        |   Описание             | Обязательный  |
-|-------------|------------|------------------------|---------------|
-|   type      | `String`   | тип объекта            | да   |
-|   uuid      | `String`   | идентификатор сущности | да   |
-|   callback  | `Function` | асинхронный режим      | нет  |
-
-####Return
-`Object` - [сущность][3] МойСклад
-
-
-###client.load(type, uuids [, callback])
-Получение коллекции сущностей по списку идентификаторов
+#### Получение сущностей по списку идентификаторов `uuids`
+`client.load(type, uuids [, options] [, callback])`
 
 ```js
 var demandsUuids = [
@@ -62,21 +156,10 @@ var demandsUuids = [
 var demands = client.load('demand', demandsUuids);
 ```
 
-####Parameters
-| Наименование| Тип        |   Описание             | Обязательный
-|-------------|------------|------------------------|------------- |
-|   type      | `String`   | тип объекта            | да |
-|   uuids     | `Array`    | тассив идентификаторов | да |
-|   callback  | `Function` | асинхронный режим      | нет |
+#### Получение сущностей по запросу `query`
+`client.load([type,] query [, options] [, callback])`
 
-####Return
-`Array` - [коллекция объектов][4] МойСклад
-
-
-###client.load([type,] query [, callback])
-Возвращает коллекцию сущностей согласно указанному запросу
-
-1. Предварительное создание и формирование запроса [TODO Test]
+1. Предварительное создание и формирование запроса
 
     ```js
     var query = require('moysklad-client').createQuery();
@@ -87,7 +170,7 @@ var demands = client.load('demand', demandsUuids);
     var orders = client.load('customerOrder', query);
     ```
     
-2. Запрос сформированный методом [client.from()](#clientfromtype)
+2. Запрос сформированный методом [`client.from`][7]
     
     ```js
     var query = client.from('customerOrder')
@@ -97,21 +180,26 @@ var demands = client.load('demand', demandsUuids);
     var orders = client.load(query);
     ```
 
-####Parameters
-| Наименование| Тип        |   Описание             | Обязательный
-|-------------|------------|------------------------|--------------
-|   type      | `String`   | тип объекта. Необходимо указать если тип не определен в запросе.    | нет |
-|   query     | `Object`   | [запрос][5] на выборку | да |
-|   callback  | `Function` | асинхронный режим      | нет |
+
+####Параметры
+| Наименование| Тип        |   Описание             | Обязательный  |
+|-------------|------------|------------------------|---------------|
+|   `type`      | `String`   | тип объекта            | тип сущности указывать не обязательно, если указан запрос сформированный методом [`client.from`][8]   |
+|   `uuid`, `uuids` или `query`      | `String`, `Array` или [`Query`][9]  | идентификатор сущности, массив идентификаторов или [запрос][10] | да   |
+|   `options`   | `Object`   | [параметры запроса][11] можно указать если передан список идентификаторов `uuids` или запрос `query`, при получении сущности [по идентификатору](#) `uuid` допускается только один параметр - [`fileContent`][12] в формате `{fileContent: true}`, по умолчанию `false`.       | нет   |
+|   `callback`  | `Function` | `function (err, data)`      | нет  |
 
 ####Return
-`Array` - [коллекция объектов][6] МойСклад
+ 1. `Object` - [сущность][13] МойСклад, если указан идентификатор `uuid`
+ 2. `Array` - [коллекция объектов][14] МойСклад, если указан список идентификаторов `uuids` или запрос `query`
 
 
-###client.chain([type,] query [, callback]) `[TODO]`
-Возвращает коллекцию сущностей согласно указанному запросу, обернутую методом [lodash.chain()][7]
 
-Пример с применением метода lodash [pluck()][8]
+
+###client.chain([type,] {uuid|uuids|query} [, options] [, callback])
+Получает сущность или коллекцию сущностей согласно параметрам и возвращает результат обернутый методом [`lodash.chain`][15].
+
+Пример с применением метода [`lodash.pluck`][16]
 ```js
 var query = require('moysklad-client').createQuery()
     .select({ applicable: true })
@@ -123,14 +211,14 @@ var ordersNames = client.chain('customerOrder', query)
 // ordersNames → ['000001', '000002', '000003']
 ```
 
-####Parameters
-Конфигурация параметров см. [client.load()](##clientloadtype-query--callback)
+####Параметры
+Конфигурация параметров аналогична методу [`client.load`][17]
 
 ####Return
-`Object` - объект обертка, см. [lodash.chain()][9]
+`Object` - объект обертка, см. [`lodash.chain`][18]
 
 
-###client.first([type,] query [, callback])
+###client.first([type,] query [, options] [, callback])
 Возвращает первый объект из коллекции соответствующей запросу
 
 ```js
@@ -140,14 +228,14 @@ var query = require('moysklad-client').createQuery()
 var order = client.first('customerOrder', query);
 ```
 
-####Parameters
-Конфигурация параметров см. [client.load()](##clientloadtype-query--callback)
+####Параметры
+Описание параметров см. [`client.load`][19]
 
 ####Return
-`Object` - [сущность][10] МойСклад
+`Object` - [сущность][20] МойСклад
 
 
-###client.total([type,] query [, callback])
+###client.total([type,] query [, options] [, callback])
 Возвращает кол-во элементов в коллекции соответствующей запросу
 
 Пример получения общего кол-ва проведенных заказов:
@@ -160,8 +248,8 @@ var totalOrders = client.total('customerOrder', query);
 // totalOrders → 2442
 ```
 
-####Parameters
-Конфигурация параметров см. [client.load()](##clientloadtype-query--callback)
+####Параметры
+Описание параметров см. [`client.load`][21]
 
 ####Return
 `Number` - количество сущностей
@@ -169,8 +257,8 @@ var totalOrders = client.total('customerOrder', query);
 
 ##Сохранение сущностей
 
-###client.save([type,] entity [, callback])
-Сохранение новой или обновление [сущности МойСклад][11]
+###client.save([type,] {entity|entities} [, callback])
+Сохранение новой или обновление [сущности МойСклад][22]
 
 ```js
 var newOrder = {
@@ -202,21 +290,7 @@ order.description += '\nЗаказ обновлен через API';
 
 var order = client.save(order);
 ```
-
-####Parameters
-| Наименование| Тип        |   Описание             | Обязательный |
-|-------------|------------|------------------------|--------------|
-|   type      | `String`   | тип объекта. Необходимо указать если сохраняемый объект `entity` не содержит свойства `TYPE_NAME`.             | нет |
-|   entity      | `Object`   | сохраняемая сущность МойСклад | да |
-|   callback  | `Function` | асинхронный режим      | нет |
-
-####Return
-`Object` - сохраненная [сущность][12] МойСклад
-
-
-###client.save([type,] entities [, callback])
-Создание или обновление [сущностей МойСклад][13]
-
+Сохранение нескольких объектов
 ```js
 var newOrders = [
     { description: 'Заказ №1' },
@@ -228,16 +302,34 @@ var ordersUuids = client.save('customerOrder', newOrders);
 // ordersUuids → [массив идентификаторов созданных заказов]
 ```
 
-####Parameters
-| Наименование| Тип        |   Описание             |
-|-------------|------------|------------------------|   
-|   type      | `String`   | тип объекта. Необходимо указать если сохраняемые объекты не содержат свойства `TYPE_NAME`.             |
-|   entities      | `Array`   | массив объектов [сущностей МойСклад][14] |
-|   callback  | `Function` | асинхронный режим      |
+####Параметры
+| Наименование| Тип        |   Описание             | Обязательный |
+|-------------|------------|------------------------|--------------|
+|   `type`      | `String`   | тип объекта. Необходимо указать если сохраняемый объект(ы) не содержит свойства `TYPE_NAME`.             | нет |
+|   `entity` или `entities`      | `Object` или `Array`  | сохраняемая сущность или массив сущностей МойСклад.| да |
+|   `callback`  | `Function` | `function (err, data)`      | нет |
 
 ####Return
-`Array` - массив идентификаторов сохраненных объектов
+`Object` - сохраненная [сущность][23] МойСклад или массив `Array` идентификаторов сохранненных сущностей.
 
+##Опции `client.options`
+Дополнительные настройки клиента
+
+###options.filterLimit
+Максимальное кол-во элементов [в фильтре по списку значений][26] при составлении запроса к сервису. Если кол-во элементов больше установленного лимита, то запрос будет автоматически разбит на несколько составных запросов.
+
+```js
+var uuids = [ ... ]; // массив из 70 идентификаторов
+
+client.options.filterLimit = 40;
+
+// 70 заказов будут загружены за 2 запроса по 40 и 30 элементов на первый и второй запрос соответственно.
+var orders = client.from('customerOrder').uuids(uuids).load();
+```
+
+Значение по умолчанию - **50**
+
+Для [GoogleScript][27], учитывая низкую производительность и ряд ограничений, для надежной работы рекомендуется установить значение в среднем от 20 до 30, в зависимости от размера получаемых сущностей. 
 
 ##Получение остатков
 
@@ -255,35 +347,35 @@ var options = {
 var stock = client.stock(options);
 ```
 
-####Parameters
+####Параметры
 | Наименование| Тип        |   Описание             | Обязательный |
 |-------------|------------|------------------------|--------------|
-|   options      | `Object`   | параметры запроса остатков| нет |
-|   callback  | `Function` | асинхронный режим      | нет |
+|   `options`      | `Object`   | параметры запроса остатков| нет |
+|   `callback`  | `Function` | `function (err, data)`      | нет |
 
 #####Свойства объекта `options`:
 | Наименование| Тип        |   Описание             | 
 |-------------|------------|------------------------|   
-|   moment      | `Date` или [moment][15]   | момент времени, на который необходимо получить остатки (текущий момент времени по умолчанию)            |
-|   goodUuid      | `String`   | uuid товара или папки товаров, по которым необходимо получить остатки |
-|   goodName  | `String` | название товара или часть названия товаров, по которым необходимо получить остатки      |
-|   storeUuid  | `String` | uuid склада, в рамках которого необходимо получить остатки      |
-|   stockMode  | `String` | позволяет задать ограничение по численному значению остатка (возможные значения [TODO])      |
-|   showConsignments  | `Boolean` | определяет группировку результатов - если `true`, то группировка осуществляется по сериям (что позволяет отображать характеристики), если `false`, то группировка результатов осуществляется по товарам      |
+|   `moment`      | `Date` или [`moment`][28]   | момент времени, на который необходимо получить остатки (текущий момент времени по умолчанию)            |
+|   `goodUuid`      | `String`   | uuid товара или папки товаров, по которым необходимо получить остатки |
+|   `goodName`  | `String` | название товара или часть названия товаров, по которым необходимо получить остатки      |
+|   `storeUuid`  | `String` | uuid склада, в рамках которого необходимо получить остатки      |
+|   `stockMode`  | `String` | позволяет задать ограничение по численному значению остатка (возможные значения [TODO])      |
+|   `showConsignments`  | `Boolean` | определяет группировку результатов - если `true`, то группировка осуществляется по сериям (что позволяет отображать характеристики), если `false`, то группировка результатов осуществляется по товарам      |
 
 #####Возможные значения параметра `stockMode`:
 | Значение    | Описание        |  
 |-------------|------------|
-|   ALL_STOCK | все товары   | 
-|  POSITIVE_ONLY  |  только положительные остатки, с учетом резерва  | 
-|  NEGATIVE_ONLY  |  только отрицательные значения  | 
-|  NON_EMPTY  |  отрицательные и положительные значения  | 
-|  UNDER_MINIMUM_BALANCE_ONLY  | ниже неснижаемого остатка   | 
-|  USE_RESERVES |  с учетом резерва  | 
+|   `ALL_STOCK` | все товары   | 
+|  `POSITIVE_ONLY`  |  только положительные остатки, с учетом резерва  | 
+|  `NEGATIVE_ONLY`  |  только отрицательные значения  | 
+|  `NON_EMPTY`  |  отрицательные и положительные значения  | 
+|  `UNDER_MINIMUM_BALANCE_ONLY`  | ниже неснижаемого остатка   | 
+|  `USE_RESERVES` |  с учетом резерва  | 
 
 
 ####Return
-`Object` - объект содержащий данные по остаткам
+`Array` - массив содержащий данные по остаткам
 
 Пример параметров `options`:
 ```
@@ -339,18 +431,18 @@ var options = {
     var stock = client.stockForGood(options);
 ```
 
-####Parameters
+####Параметры
 | Наименование| Тип        |   Описание             | Обязательный |
 |-------------|------------|------------------------|--------------|
-|   options      | `Object`   | параметры запроса остатков| **да** |
-|   callback  | `Function` | асинхронный режим      | нет |
+|   `options`      | `Object`   | параметры запроса остатков| **да** |
+|   `callback`  | `Function` | `function (err, data)`      | нет |
 
 #####Свойства объекта `options`:
 | Наименование| Тип        |   Описание             | 
 |-------------|------------|------------------------|   
-|   moment      | `Date` или [moment][15]   | момент времени, на который необходимо получить остатки (текущий момент времени по умолчанию)            |
-|   goodUuid      | `String`   | uuid товара, по которому запрошена детализация остатков (**пустое значение не допускается**) |
-|   storeUuid  | `String` | uuid склада, в рамках которого необходимо получить остатки      |
+|   `moment`      | `Date` или [`moment`][29]   | момент времени, на который необходимо получить остатки (текущий момент времени по умолчанию)            |
+|   `goodUuid`      | `String`   | uuid товара, по которому запрошена детализация остатков (**пустое значение не допускается**) |
+|   `storeUuid`  | `String` | uuid склада, в рамках которого необходимо получить остатки      |
 
 ####Return
 `Object` - объект содержащий данные по остаткам
@@ -379,21 +471,21 @@ var options = {
 var slot = client.slot(options);
 ```
 
-####Parameters
+####Параметры
 | Наименование| Тип        |   Описание             | Обязательный |
 |-------------|------------|------------------------|--------------|
-|   options      | `Object`   | параметры запроса остатков| **да** |
-|   callback  | `Function` | асинхронный режим      | нет |
+|   `options`      | `Object`   | параметры запроса остатков| **да** |
+|   `callback`  | `Function` | `function (err, data)`      | нет |
 
 #####Свойства объекта `options`:
 | Наименование| Тип        |   Описание             | 
 |-------------|------------|------------------------|   
-|   storeUuid  | `String` | uuid склада, в рамках которого необходимо получить остатки (**пустое значение не допускается**)     |
-|   goodUuid      | `String` или `Array`   | uuid товара или массив uuid, по которым запрошена детализация остатков |
+|   `storeUuid`  | `String` | uuid склада, в рамках которого необходимо получить остатки (**пустое значение не допускается**)     |
+|   `goodUuid`      | `String` или `Array`   | uuid товара или массив uuid, по которым запрошена детализация остатков |
 
 
 ####Return
-`Object` - объект содержащий данные по остаткам
+`Array` - массив содержащий данные по остаткам
 
 Пример параметров `options`:
 ```
@@ -442,21 +534,206 @@ var slot = client.slot(options);
 ]
 ```
 
+##Взаиморасчеты
+
+> Методы получения взаиморасчетов на основе JSON сервисов, поэтому результаты ответа сервера возвращаются без каких-либо преобразований со стороны библиотеки.
+
+###client.mutualSettlement([options] [, callback])
+Получить список контрагентов, по которым есть взаиморасчеты.
+
+Возвращает список, каждым элементом которого будет суммарная информация по взаиморасчетам с контрагентом — его идентификатор, имя, баланс на начало периода, баланс на окончание периода, приход и расход.
+
+Пример получения взаиморасчетов для указанного контрагента за прошлый месяц:
+```js
+var moment = require('moment');
+
+var options = {
+    from: moment().add('month', -1).startOf('month'),
+    to: moment().add('month', -1).endOf('month'),
+    agentUuid: 'ac6d8ca5-ba93-4dd4-8221-e419e2b55cd6',
+    includeCustomersWithZeroTurnover: true
+};
+
+var mutualSettlement = client.mutualSettlement(options);
+```
+
+####Параметры
+| Наименование| Тип        |   Описание             | Обязательный |
+|-------------|------------|------------------------|--------------|
+|   `options`      | `Object`   | параметры запроса остатков | нет |
+|   `callback`  | `Function` | `function (err, data)`      | нет |
+
+В случае если параметры `options` не указаны, будут возвращены взаиморасчеты по всем контрагентам с не нулевыми оборотами за последний месяц (предыдущие 30 дней).
+
+#####Свойства объекта `options`:
+| Наименование| Тип        |   Описание             |
+|-------------|------------|------------------------|
+|   `from`      | `Date` или [`moment`][28]    | дата начала периода| 
+|   `to`      | `Date` или [`moment`][28]    | дата начала периода|
+|   `organizationUuid`      | `String`    | идентификатор организации| 
+|   `agentUuid`      | `String`    | идентификатор контрагента| 
+|   `contractUuid`      | `String`    | идентификатор договора| 
+|   `projectUuid`      | `String`    | идентификатор проекта|
+|   `includeCustomersWithZeroTurnover`      | `Boolean`    | флаг (`true` или `false`), позволяющий управлять попаданием в результат данных по контрагентам с нулевыми оборотами| 
 
 
-  [1]: /wmakeev/moysklad-client/wiki/query
-  [2]: /wmakeev/moysklad-client/wiki/query
-  [3]: /wmakeev/moysklad-client/wiki/entity
-  [4]: /wmakeev/moysklad-client/wiki/collection
+
+####Return
+`Array` - массив содержащий данные взаиморасчетов
+
+результат:
+```
+[ 
+    { 
+        name: 'ИП Иванов И.А.',
+        archived: false,
+        beginningBalance: 96000,
+        finalBalance: 96000,
+        incoming: 3371205,
+        outcoming: 3371205,
+        uuid: 'ac6d8ca4-ba97-4dd4-8221-e219f2b55cd6' 
+    },
+    ...
+]
+```
+
+###client.mutualSettlementForCustomer(customerUuid [, options] [, callback])
+Получение детальной информации по взаиморасчетам с контрагентом за последние 30 дней (месяц) в детализации по документам.
+
+```js
+var moment = require('moment');
+
+var options = {
+    projectId: 'ac6d8ca4-ba97-4dd4-8221-e219f2b55cd6'
+};
+
+var mutualSettlement = client.mutualSettlement('ac6d8ca5-ba93-4dd4-8221-e419e2b55cd6', options);
+```
+
+####Параметры
+| Наименование| Тип        |   Описание             | Обязательный |
+|-------------|------------|------------------------|--------------|
+| `customerUuid` | `String` | идентификатор контрагента | **да** |
+|   `options`      | `Object`   | параметры запроса остатков | нет |
+|   `callback`  | `Function` | `function (err, data)`      | нет |
+
+#####Свойства объекта `options`:
+| Наименование| Тип        |   Описание             |
+|-------------|------------|------------------------|
+|   `projectUuid`      | `String`    | идентификатор проекта| 
+|   `contractUuid`      | `String`    | идентификатор договора |
+
+####Return
+`Array` - массив содержащий информацию о документах
+
+результат:
+```
+[ 
+    { 
+        version: 0,
+        readMode: null,
+        changeMode: null,
+        name: 'MI-pmt-00331',
+        description: '',
+        externalCode: null,
+        code: null,
+        applicable: true,
+        sourceAgentRef: { 
+            name: null,
+            code: null,
+            objectType: 'Agent',
+            uuid: 'ac6d8ca5-ba93-4dd4-8221-e215e2b55cd6' 
+        },
+        sourcePlaceRef: { 
+            name: null, 
+            code: null, 
+            objectType: null, 
+            uuid: null 
+        },
+        targetAgentRef: { 
+            name: null,
+            code: null,
+            objectType: 'Agent',
+            uuid: 'e3cbd312-07ba-4e38-883a-9b79767514c7' 
+        },
+        targetPlaceRef: { 
+            name: null, 
+            code: null, 
+            objectType: null, 
+            uuid: null 
+        },
+        retailStoreRef: { 
+            name: null, 
+            code: null, 
+            objectType: null, 
+            uuid: null 
+        },
+        moment: 1405335480000,
+        stateRef: null,
+        sumTO: { 
+            sum: 1334160, 
+            sumLongValue: 1334160 
+        },
+        projectRef: { 
+            name: null, 
+            code: null, 
+            objectType: null, 
+            uuid: null 
+        },
+        contractRef: { 
+            name: null, 
+            code: null, 
+            objectType: null, 
+            uuid: null 
+        },
+        createdBy: null,
+        rate: 1,
+        effectiveDiscount: 0,
+        updated: null,
+        created: null,
+        deleted: null,
+        employeeRef: { 
+            name: null, 
+            code: null, 
+            objectType: null, 
+            uuid: null 
+        },
+        uuid: '5ade729e-0da1-11e4-9088-002590a21eca',
+        accountUuid: null,
+        groupUuid: null,
+        related: null 
+    },
+    ...
+]
+```
+
+
+  [1]: https://developers.google.com/apps-script/reference/properties/properties-service
+  [2]: /wmakeev/moysklad-client/wiki/quick-start#taist---httptaist
+  [3]: /wmakeev/moysklad-client/wiki/query
+  [4]: /wmakeev/moysklad-client/wiki/query
   [5]: /wmakeev/moysklad-client/wiki/query
-  [6]: /wmakeev/moysklad-client/wiki/collection
-  [7]: http://lodash.com/docs#chain
-  [8]: http://lodash.com/docs#pluck
-  [9]: http://lodash.com/docs#chain
-  [10]: /wmakeev/moysklad-client/wiki/entity
-  [11]: /wmakeev/moysklad-client/wiki/entity
-  [12]: /wmakeev/moysklad-client/wiki/entity
+  [6]: /wmakeev/moysklad-client/wiki/query
+  [7]: #clientfromtype
+  [8]: /wmakeev/moysklad-client/wiki/client#clientfromtype
+  [9]: /wmakeev/moysklad-client/wiki/query
+  [10]: /wmakeev/moysklad-client/wiki/query
+  [11]: /wmakeev/moysklad-client/wiki/query#%D0%9F%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0
+  [12]: /wmakeev/moysklad-client/wiki/query#queryfilecontentbool
   [13]: /wmakeev/moysklad-client/wiki/entity
-  [14]: /wmakeev/moysklad-client/wiki/entity
-  [15]: http://momentjs.com/
-  [16]: /wmakeev/moysklad-client/wiki/entity
+  [14]: /wmakeev/moysklad-client/wiki/collection
+  [15]: http://lodash.com/docs#chain
+  [16]: http://lodash.com/docs#pluck
+  [17]: #clientloadtype-query--callback
+  [18]: http://lodash.com/docs#chain
+  [19]: #clientloadtype-query--callback
+  [20]: /wmakeev/moysklad-client/wiki/entity
+  [21]: #clientloadtype-query--callback
+  [22]: /wmakeev/moysklad-client/wiki/entity
+  [23]: /wmakeev/moysklad-client/wiki/entity
+  [24]: /wmakeev/moysklad-client/wiki/entity
+  [25]: /wmakeev/moysklad-client/wiki/entity
+  [26]: /wmakeev/moysklad-client/wiki/query#%D0%92%D0%AB%D0%91%D0%9E%D0%A0%D0%9A%D0%90-%D0%9F%D0%9E-%D0%A1%D0%9F%D0%98%D0%A1%D0%9A%D0%A3-%D0%97%D0%9D%D0%90%D0%A7%D0%95%D0%9D%D0%98%D0%99-or
+  [27]: https://developers.google.com/apps-script/
+  [28]: http://momentjs.com/
+  [29]: http://momentjs.com/
