@@ -3,7 +3,7 @@
 
 - [createClient](#moyskladcreateclientlogin-password)
 - [logger](#moyskladlogger)
-- [Инструменты `moysklad.tools`](#инструменты-moyskladtools)
+- [Инструменты `moysklad.tools`](#%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B-moyskladtools)
     - [clone](#toolscloneobj)
     - [description](#toolsdescriptionentity)
     - [reserve](#toolsreserveorder)
@@ -44,6 +44,18 @@ var client = moysklad.createClient();
 [перейти к заголовку](#moysklad-client)
 
 ##Инструменты `moysklad.tools`
+
+- [clone](#toolscloneobj)
+- [description](#toolsdescriptionentity)
+- [reserve](#toolsreserveorder)
+- [getAttr](#toolsgetattrentity-metadatauuid)
+- [getAttrValue](#toolsgetattrvalueentity-metadatauuid)
+- [getPrice](#toolsgetpriceentity-pricetypeuuid)
+- [getPriceValue](#toolsgetpricevalueentity-pricetypeuuid)
+- [getProperty](#toolsgetpropertyentity-propertyname--defaultvalue)
+- [getPositions](#toolsgetpositionsentity)
+- [instanceOf](#toolsinstanceofentity-typename)
+
 Набор методов автоматизирующих ряд рутинных операций в процессе работы с сущностями МойСклад
 
 ```js

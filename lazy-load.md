@@ -95,7 +95,7 @@ var goodName4 = order.customerOrderPosition[4].good.name;
 ```
 
 ####Вспомогательные методы
-Помимо дополнительных свойств для доступа к связанным сущностям, ленивый загрузчик привязывает к объекту вспомогательные методы из `moysklad.tools`. 
+Помимо дополнительных свойств для доступа к связанным сущностям, ленивый загрузчик привязывает к объекту вспомогательные методы [`moysklad.tools`][2]. 
 
 Методы привязываются в зависимости от типа сущности.
 
@@ -125,4 +125,6 @@ order.reserve();
 
 [перейти к заголовку](#lazy-load)
 
+
   [1]: http://design-pattern.ru/patterns/lazy-load.html
+  [2]: /wmakeev/moysklad-client/wiki/moysklad#%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B-moyskladtools
