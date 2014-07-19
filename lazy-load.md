@@ -101,11 +101,11 @@ var goodName4 = order.customerOrderPosition[4].good.name;
 
 | Тип сущности / Условие | Привязанные методы `moysklad.tools`|
 |--------------|--------------------|
-| `entity`     |  `instanceOf`, `getProperty`    |
-| `order`      |  `reserve`    |
-| `operationWithPositions`     |  `getPositions`    |
-| Сущность содержит поле `attribute`| `getAttr`, `getAttrValue` |
-| Сущность содержит поле `salePrices` | `getPrice`, `getPriceValue` |
+| `entity`     |  [`instanceOf`][3], [`getProperty`][4]    |
+| `order`      |  [`reserve`][5]    |
+| `operationWithPositions`     |  [`getPositions`][6]    |
+| Сущность содержит поле `attribute`| [`getAttr`][7], [`getAttrValue`][8] |
+| Сущность содержит поле `salePrices` | [`getPrice`][9], [`getPriceValue`][10] |
 
 ```js
 lazyLoader.attach(order);
@@ -127,4 +127,12 @@ order.reserve();
 
 
   [1]: http://design-pattern.ru/patterns/lazy-load.html
-  [2]: /wmakeev/moysklad-client/wiki/moysklad#%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B-moyskladtools
+  [2]: /wmakeev/moysklad-client/wiki/moysklad#%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B-moyskladtools
+  [3]: https://github.com/wmakeev/moysklad-client/wiki/moysklad#toolsinstanceofentity-typename
+  [4]: https://github.com/wmakeev/moysklad-client/wiki/moysklad#toolsgetpropertyentity-propertyname--defaultvalue
+  [5]: https://github.com/wmakeev/moysklad-client/wiki/moysklad#toolsreserveorder
+  [6]: https://github.com/wmakeev/moysklad-client/wiki/moysklad#toolsgetpositionsentity
+  [7]: https://github.com/wmakeev/moysklad-client/wiki/moysklad#toolsgetattrentity-metadatauuid
+  [8]: https://github.com/wmakeev/moysklad-client/wiki/moysklad#toolsgetattrvalueentity-metadatauuid
+  [9]: https://github.com/wmakeev/moysklad-client/wiki/moysklad#toolsgetpriceentity-pricetypeuuid
+  [10]: https://github.com/wmakeev/moysklad-client/wiki/moysklad#toolsgetpricevalueentity-pricetypeuuid
