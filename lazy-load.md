@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [**Lazy Load**](#lazy-load)
+  - [Принцип работы](#принцип-работы)
+  - [Создание загрузчика](#создание-загрузчика)
+    - [client.createLazyLoader()](#clientcreatelazyloader)
+      - [Return](#return)
+  - [Использование](#использование)
+    - [lazyLoader.attach(obj [, batchLoad])](#lazyloaderattachobj--batchload)
+      - [Parameters](#parameters)
+      - [Пакетная загрузка сущностей](#пакетная-загрузка-сущностей)
+      - [Вспомогательные методы](#вспомогательные-методы)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 #**Lazy Load**
 **ЛЕНИВАЯ ЗАГРУЗКА**
 
@@ -70,9 +87,9 @@ lazyLoader.attach(order);
 
 Для включения пакетной загрузки необходимо передать массив `batchLoad` относительных путей к свойствам (внутри сущности) которые нужно загрузить единовременно при обращении к однму из этих свойств.
 
-Путь `good`, соответствует любому `goodUuid`, в то время как `customerOrderPosition.good` всем `goodUuid` только внутри массива `customerOrderPosition`.
+Путь `"good"`, соответствует любому свойству `goodUuid`, в то время как `"customerOrderPosition.good"` всем свойствам `goodUuid` только внутри массива `"order.customerOrderPosition"`.
 
-Заданный путь сравнивается с фактическим с конца строки, поэтому `customerOrderPosition.good`, `OrderPosition.good` или `Position.good` для объекта заказа сработают одинаково.
+Заданный путь сравнивается с фактическим с конца строки, поэтому `"customerOrderPosition.good"`, `"OrderPosition.good"` или `"Position.good"` для объекта заказа сработают одинаково.
 
 ```js
 lazyLoader.attach(order, [ 'Position.good' ]);
@@ -84,6 +101,35 @@ var goodName4 = order.customerOrderPosition[4].good.name;
 // объект товара считан из кеша без обращения к серверу
 
 ```
+
+####Вспомогательные методы
+Помимо дополнительных свойств для доступа к связанным сущностям, ленивый загрузчик привязывает к объекту вспомогательные методы из `moysklad.tools`. 
+
+Методы привязываются в зависимости от типа сущности.
+
+| Тип сущности / Условие | Привязанные методы `moysklad.tools`|
+|--------------|--------------------|
+| `entity`     |  `instanceOf`, `getProperty`    |
+| `order`      |  `reserve`    |
+| `operationWithPositions`     |  `getPositions`    |
+| Сущность содержит поле `attribute`| `getAttr`, `getAttrValue` |
+| Сущность содержит поле `salePrices` | `getPrice`, `getPriceValue` |
+
+```js
+lazyLoader.attach(order);
+
+// Получение значение атрибута
+var attr = order.getAttrValue('af18c948-4d2c-43d8-9fe1-282d65eb9960');
+
+// Проверка типа по объектной модели
+var isOrder = order.instanceOf('order'); // → true
+
+// Зарезервировать заказ
+order.reserve();
+```
+
+
+
 
 [перейти к заголовку](#lazy-load)
 
